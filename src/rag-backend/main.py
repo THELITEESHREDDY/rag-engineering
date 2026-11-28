@@ -1,7 +1,7 @@
 from ingestion import load_documents
 from retrieval import retrieve
 from generation import build_prompt, generate_answer
-
+from chunking import chunk_documents
 
 def rag(query: str, documents: list[dict]) -> str:
 
@@ -25,6 +25,11 @@ if __name__ == "__main__":
 
     documents = load_documents("data")
 
+    chunks = chunk_documents(
+        documents,
+        chunk_size=200,
+        overlap=40,
+    )
     while True:
         query = input("\nAsk a question: ").strip()
 
@@ -34,6 +39,6 @@ if __name__ == "__main__":
         if not query:
             continue
 
-        answer = rag(query, documents)
+        answer = rag(query, chunks)
 
         print(f"\nAnswer: {answer}")
