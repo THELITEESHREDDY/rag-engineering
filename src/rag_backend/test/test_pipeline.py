@@ -88,7 +88,7 @@ def test_retrieve(rag):
     assert results[0]["id"] == "c1"
 
     rag.vector_store.search.assert_called_once_with(
-        "Vacation", top_k=1
+        "Vacation", top_k=1, min_score=None
     )
 
 
