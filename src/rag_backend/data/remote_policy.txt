@@ -1,0 +1,2 @@
+Employees can work remotely twice a week.
+Remote work requires manager approval.
